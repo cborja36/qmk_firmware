@@ -38,6 +38,16 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     return true;
 };
 
+// Allow quick tap repeat for E so Ctrl+E rapid tapping works for Vim scrolling.
+uint16_t get_quick_tap_term(uint16_t keycode, keyrecord_t *record) {
+    switch (keycode) {
+        case RALT_T(KC_E):
+            return 175;
+        default:
+            return 0;
+    }
+}
+
 // Immediately select the hold action when another key is pressed.
 bool get_hold_on_other_key_press(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
