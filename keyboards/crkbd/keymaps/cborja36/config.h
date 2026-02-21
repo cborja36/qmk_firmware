@@ -10,4 +10,8 @@
 
 #define BOTH_SHIFTS_TURNS_ON_CAPS_WORD
 
+#define COMBO_TERM 50
+#define COMBO_MUST_HOLD_MODS
+#define COMBO_HOLD_TERM 150
+
 // #define USB_SUSPEND_WAKEUP_DELAY 200  // in order to prevent keybaoard not waking up

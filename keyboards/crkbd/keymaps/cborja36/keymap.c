@@ -64,6 +64,19 @@ bool get_permissive_hold(uint16_t keycode, keyrecord_t *record) {
     }
 }
 
+enum combos {
+    DICTATION,
+    FKEY_LAYER,
+};
+
+const uint16_t PROGMEM dictation_combo[] = {KC_LSFT, LT(1,KC_BSPC), COMBO_END};
+const uint16_t PROGMEM fkey_combo[] = {LT(1,KC_BSPC), LT(2,KC_TAB), COMBO_END};
+
+combo_t key_combos[] = {
+    [DICTATION] = COMBO(dictation_combo, KC_F20),
+    [FKEY_LAYER] = COMBO(fkey_combo, MO(6)),
+};
+
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 	[0] = LAYOUT(
@@ -110,5 +123,12 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 		KC_NO, KC_LSFT, KC_4, KC_5, KC_6, KC_G,                                  KC_NO, KC_NO, KC_NO, KC_NO, KC_NO,    KC_NO,
 		KC_NO, KC_LCTL, KC_1, KC_2, KC_3, KC_B,                                  KC_NO, KC_NO, KC_NO, KC_NO, KC_NO,    KC_NO,
 		                               KC_NO, KC_TRNS, KC_NO,                       KC_NO, KC_NO, KC_NO
+	),
+
+	[6] = LAYOUT(
+		KC_NO, KC_F1,  KC_F2,  KC_F3,  KC_F4,  KC_F5,       KC_F6,  KC_F7,  KC_F8,  KC_F9,  KC_F10, KC_NO,
+		KC_NO, KC_F11, KC_F12, KC_F13, KC_F14, KC_F15,      KC_F16, KC_F17, KC_F18, KC_F19, KC_F20, KC_NO,
+		KC_NO, KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,       KC_F21, KC_F22, KC_F23, KC_F24, KC_NO,  KC_NO,
+		                        KC_NO,  KC_NO,  KC_NO,      KC_NO,  KC_NO,  KC_NO
 	),
 };
